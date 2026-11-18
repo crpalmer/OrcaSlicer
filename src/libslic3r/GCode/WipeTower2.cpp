@@ -1279,7 +1279,7 @@ std::vector<WipeTower::ToolChangeResult> WipeTower2::prime(
                   .append(";--------------------\n")
                   .speed_override_backup()
                   .speed_override(100)
-                  .set_initial_position(Vec2f::Zero())	// Always move to the starting position
+                  .set_initial_position(cleaning_box.ld)	// Always move to the starting position
                   .travel(cleaning_box.ld, 7200);
             if (m_set_extruder_trimpot)
                 writer.set_extruder_trimpot(750); 			// Increase the extruder driver current to allow fast ramming.
