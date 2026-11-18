@@ -1292,10 +1292,12 @@ std::vector<WipeTower::ToolChangeResult> WipeTower2::prime(
         m_left_to_right = true;
         toolchange_Change(writer, tool, m_filpar[tool].material, m_filpar[tool].first_layer_temperature, false); // Select the tool, set a speed override for soluble and flex materials.
         toolchange_Load(writer, cleaning_box); // Prime the tool.
+
         if (idx_tool + 1 == tools.size()) {
             // Last tool should not be unloaded, but it should be wiped enough to become of a pure color.
+            // However, it should not be less than we prime for any other nozzle
             const float wipe_volume = idx_tool == 0 ? 0.f : wipe_volumes[tools[idx_tool - 1]][tool];
-            toolchange_Wipe(writer, cleaning_box, wipe_volume, false, true);
+            toolchange_Wipe(writer, cleaning_box, wipe_volume < 20.f ? 20.f : wipe_volume, false, true);
         } else {
             // Ram the hot material out of the melt zone, retract the filament into the cooling tubes and let it cool.
             //writer.travel(writer.x(), writer.y() + m_perimeter_width, 7200);
